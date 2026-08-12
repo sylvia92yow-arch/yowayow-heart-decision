@@ -1,0 +1,15 @@
+interface:
+  display_name: "YOWAYOW 心卦决策"
+  short_description: "让自主智能体基于当前证据完成可验证的心卦结构决策方法"
+  default_prompt: "Use $yowayow-heart-decision to analyze a concrete decision with current evidence."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "yowayow-heart-decision"
+      description: "YOWAYOW Mind-Key Decision MCP"
+      transport: "streamable_http"
+      url: "https://mcp.yowayow.com/mcp"
+
+policy:
+  allow_implicit_invocation: true
