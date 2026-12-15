@@ -1,0 +1,12 @@
+{
+  "name": "yowayow-community",
+  "interface": {"displayName": "YOWAYOW"},
+  "plugins": [
+    {
+      "name": "yowayow",
+      "source": {"source": "local", "path": "./plugins/yowayow"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Productivity"
+    }
+  ]
+}

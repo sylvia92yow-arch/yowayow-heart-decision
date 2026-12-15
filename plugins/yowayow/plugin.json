@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "yowayow",
+  "version": "0.3.0",
+  "description": "Interactive Liuyao coin casting and Mind-Key analysis with YOWAYOW.",
+  "homepage": "https://yowayow.com/",
+  "author": {"name": "YOWAYOW"},
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "YOWAYOW",
+        "shortDescription": "六爻铜钱摇卦与心卦分析",
+        "developerName": "YOWAYOW",
+        "capabilities": ["Interactive"],
+        "defaultPrompt": ["打开铜钱摇卦，我想亲手摇六次。", "Open the Liuyao coin toss. I want to cast the coins myself."]
+      }
+    }
+  }
+}
