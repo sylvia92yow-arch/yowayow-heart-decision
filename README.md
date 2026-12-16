@@ -2,7 +2,7 @@
 
 Deterministic I Ching (`34.2`), Liuyao, Mind-Key, and Four-Pillar BaZi calculation engines over remote MCP — no login, no API key, no server-side LLM.
 
-[文档与测试 · Docs](https://mcp.yowayow.com/zh/) · [English Docs](https://mcp.yowayow.com/) · [插件下载 · yowayow.zip](https://github.com/sylvia92yow-arch/yowayow-heart-decision/raw/refs/heads/main/yowayow.zip) · [官网 · Web](https://yowayow.com/) · [iOS App](https://apps.apple.com/app/id6776067068)
+[中文官网 · yowayow.com/zh/](https://yowayow.com/zh/) · [Website · yowayow.com](https://yowayow.com/) · [MCP 文档 · Docs](https://mcp.yowayow.com/zh/) · [English Docs](https://mcp.yowayow.com/) · [插件下载 · yowayow.zip](https://github.com/sylvia92yow-arch/yowayow-heart-decision/raw/refs/heads/main/yowayow.zip) · [iOS App](https://apps.apple.com/app/id6776067068)
 
 ```text
 https://mcp.yowayow.com/mcp
@@ -89,6 +89,13 @@ codex plugin marketplace add sylvia92yow-arch/yowayow-heart-decision && codex pl
 仓库内置 [plugins/yowayow/skills/yowayow/SKILL.md](plugins/yowayow/skills/yowayow/SKILL.md)（并随 [package.py](package.py) 同步打包进 `yowayow.zip`），用于在 Codex、Claude Code、Cursor 等支持 Skill 的客户端中：
 - 精准区分 `hexagram_read`（已有 `34.2` 简记 / 截图解卦）、`liuyao_read`（全新起卦 / 纳甲复盘）、`heart_read`（基于事实的结构拆解）与 `bazi_read`（四柱八字与大运）；
 - 约束 AI 优先使用原生富文本排版、完整尊重引擎计算结果与原典全文、严禁擅自重摇或重复排盘，并按用户语言自动翻译。
+
+## YOWAYOW 网页版与 App · Web & App
+
+- 中文官网：[https://yowayow.com/zh/](https://yowayow.com/zh/)
+- English Website：[https://yowayow.com/](https://yowayow.com/)
+- iOS App 介绍与下载：[https://yowayow.com/zh/download/](https://yowayow.com/zh/download/) · [App Store](https://apps.apple.com/app/id6776067068)
+- MCP 在线测试与文档：[https://mcp.yowayow.com/zh/](https://mcp.yowayow.com/zh/) · [https://mcp.yowayow.com/](https://mcp.yowayow.com/)
 
 ## 隐私与边界 · Privacy & Boundaries
 
