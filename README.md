@@ -2,7 +2,7 @@
 
 Deterministic I Ching (`34.2`), Liuyao, Mind-Key, and Four-Pillar BaZi calculation engines over remote MCP — no login, no API key, no server-side LLM.
 
-[中文官网 · yowayow.com/zh/](https://yowayow.com/zh/) · [Website · yowayow.com](https://yowayow.com/) · [MCP 文档 · Docs](https://mcp.yowayow.com/zh/) · [English Docs](https://mcp.yowayow.com/) · [插件下载 · yowayow.zip](https://github.com/sylvia92yow-arch/yowayow-heart-decision/raw/refs/heads/main/yowayow.zip) · [iOS App](https://apps.apple.com/app/id6776067068)
+[中文官网 · yowayow.com/zh/](https://yowayow.com/zh/) · [Website · yowayow.com](https://yowayow.com/) · [MCP 文档 · Docs](https://mcp.yowayow.com/zh/) · [English Docs](https://mcp.yowayow.com/) · [插件下载 · yowayow.zip](https://github.com/sylvia92yow-arch/yowayow-heart-decision/raw/refs/heads/main/yowayow.zip) · [iOS App](https://apps.apple.com/app/id6776067068) · [开源引擎 · yowayow-open](https://github.com/sylvia92yow-arch/yowayow-open)
 
 ```text
 https://mcp.yowayow.com/mcp
@@ -96,6 +96,7 @@ codex plugin marketplace add sylvia92yow-arch/yowayow-heart-decision && codex pl
 - English Website：[https://yowayow.com/](https://yowayow.com/)
 - iOS App 介绍与下载：[https://yowayow.com/zh/download/](https://yowayow.com/zh/download/) · [App Store](https://apps.apple.com/app/id6776067068)
 - MCP 在线测试与文档：[https://mcp.yowayow.com/zh/](https://mcp.yowayow.com/zh/) · [https://mcp.yowayow.com/](https://mcp.yowayow.com/)
+- 开发者开源引擎（6000 年天文历法 / 八字 / 六爻规则引擎）：[yowayow-open](https://github.com/sylvia92yow-arch/yowayow-open)
 
 ## 隐私与边界 · Privacy & Boundaries
 
