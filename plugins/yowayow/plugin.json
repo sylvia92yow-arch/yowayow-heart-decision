@@ -1,9 +1,9 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "yowayow",
-  "version": "0.4.0",
-  "description": "六爻占问与心卦分析 · Interactive Liuyao and Mind-Key readings",
-  "homepage": "https://yowayow.com/",
+  "version": "0.5.0",
+  "description": "Deterministic I Ching (34.2), Liuyao casting, Mind-Key analysis, and BaZi Four Pillars engines without server-side LLM.",
+  "homepage": "https://mcp.yowayow.com/",
   "author": {
     "name": "YOWAYOW"
   },
@@ -12,17 +12,16 @@
     "com.openai": {
       "interface": {
         "displayName": "YOWAYOW",
-        "shortDescription": "六爻与心卦 · Liuyao & Mind-Key",
+        "shortDescription": "周易解卦 · 六爻 · 心卦 · 八字",
         "developerName": "YOWAYOW",
-        "capabilities": [
-          "Interactive"
-        ],
+        "capabilities": [],
         "defaultPrompt": [
-          "我想亲手掷铜钱，问这次申请能不能通过。",
-          "项目最近进展变慢了，帮我用心卦分析。",
-          "Use Mind-Key to help me understand why our project stalled."
+          "刚摇到 34.2（或 34.5），结合我现在推进的项目帮我解一下这卦。",
+          "帮我起一卦六爻，看看未来半年推进这个新计划是否顺利。",
+          "1990年1月1日早8点北京出生，男，排个八字看看今年和当前大运的重点。",
+          "Use Mind-Key with the verified facts on our team and client delays to diagnose why the project stalled."
         ],
-        "longDescription": "亲手摇铜钱占问，或用心卦分析已发生的事。点选各爻查看依据，登录官网确认后可保存报告。 Cast coins for Liuyao or explore an event with Mind-Key. Inspect the evidence and confirm on YOWAYOW to save your reading."
+        "longDescription": "Free, zero-login deterministic engines for Zhouyi hexagram notation (34.2) with complete classical texts, traditional Najia Liuyao casting, Mind-Key structural analysis, and Four-Pillar BaZi charting. Server runs deterministic calculations without an LLM so your AI assistant formats and interprets naturally in your language."
       }
     }
   }

@@ -1,57 +1,97 @@
-# YOWAYOW · 易经实用主义
+# <img src="docs/icon.png" width="28" height="28" align="absmiddle" alt="YOWAYOW"> YOWAYOW MCP & Skill
 
-[下载插件 ZIP · Download plugin](https://github.com/sylvia92yow-arch/yowayow-heart-decision/raw/refs/heads/main/yowayow.zip)　[中文官网](https://yowayow.com/zh/)　[Website](https://yowayow.com/)　[App Store](https://apps.apple.com/app/id6776067068)
+Deterministic I Ching (`34.2`), Liuyao, Mind-Key, and Four-Pillar BaZi calculation engines over remote MCP — no login, no API key, no server-side LLM.
 
-<p>
-  <img src="docs/liuyao.png" width="30%" align="top" alt="六爻摇卦 · Coin casting">
-  <img src="docs/heart-zh.png" width="30%" align="top" alt="心卦六位事实">
-  <img src="docs/heart-en.png" width="30%" align="top" alt="Interactive Mind-Key reading">
-</p>
-
-## 中文
-
-**六爻占问**　想问一件事会怎样发展，可以亲手摇六次铜钱，也可以自动起卦或输入已有的六爻。展开卡片查看排盘和卦理依据。
-
-**心卦分析**　心卦不能占卜。它用《易经》的结构拆解已发生的事，从个人经历到新闻事件，都可以从中寻找解决问题的启发。点选上下卦中的根、身、果，就能看到每一爻对应的事实。
-
-### 安装
-
-1. 下载上方的 yowayow.zip，保持压缩。请勿使用 GitHub 的 Code → Download ZIP，那个文件包含整个仓库。
-2. 在 ChatGPT 网页版选择「插件 → 添加 ZIP 文件」，按提示确认连接。若只有自定义 MCP 入口，直接添加下方地址，名称填 YOWAYOW，身份验证选 **无**。两种方式选一种即可，入口取决于账号和工作区权限。
-3. 新建对话，选中 @YOWAYOW。旧版用户请更新插件或刷新工具列表。
+[文档与测试 · Docs](https://mcp.yowayow.com/zh/) · [English Docs](https://mcp.yowayow.com/) · [插件下载 · yowayow.zip](https://github.com/sylvia92yow-arch/yowayow-heart-decision/raw/refs/heads/main/yowayow.zip) · [官网 · Web](https://yowayow.com/) · [iOS App](https://apps.apple.com/app/id6776067068)
 
 ```text
 https://mcp.yowayow.com/mcp
 ```
 
-> 请打开铜钱摇卦，我想自己摇六次。这次申请能通过吗？
+> Streamable HTTP · 无需鉴权（Auth: None）· 零服务端大模型 · 支持任意语言自动翻译
 
-> 我们已经做完内测，但合作方还没安排验收。用心卦帮我看看，交付到底卡在哪？
+---
 
-在支持 MCP Apps 的客户端，点「保存报告」可前往官网预览。登录或注册并确认后才会存入个人报告。预览链接包含报告内容，请勿转发。[隐私政策](https://mcp.yowayow.com/zh/privacy/)
+## 四个确定性工具 · Four Tools
 
-## English
+| 工具 / Tool | 用途 / Purpose | 典型触发示例 / Example Prompts |
+| :--- | :--- | :--- |
+| `hexagram_read` | **周易解卦**：直接识别 `34.2`、`55.3`、`34 UC`、`火风鼎 三爻动`、`Great Power line 2` 或卦图截图；返回完整《周易》卦辞、彖传、大象、384 爻原文与小象，并自动校验变卦是否正确（`34.5 -> 10` 会纠偏为第 43 卦）。严禁重新起卦。 | `刚摇到 34.5，帮我解一下` / `I got 34.2, what does it mean?` |
+| `liuyao_read` | **传统六爻**：复用 App 同源纳甲排盘引擎，支持自动起卦或手动六爻（`6/7/8/9`）按原占时复盘，完整给出世应、用神、六亲、六神、月建日辰、动变与应期依据。 | `帮我起一卦，看看未来半年这个新计划顺不顺利` |
+| `heart_read` | **易经心卦**：基于已核实事实（非随机占卜）把主体与环境的「根 · 身 · 果」映射至六爻，拆解商业、产品、协作或处境困局。 | `结合团队与客户反馈事实，用心卦分析项目为什么慢下来了` |
+| `bazi_read` | **四柱八字**：支持公历/农历、城市真太阳时与未知时辰，精准计算四柱、十神、藏干、十二长生、空亡纳音神煞、合冲与大运流年。 | `1990年1月1日早8点北京出生，男，排个八字看看今年和当前大运` |
 
-**Liuyao** offers traditional divination. Toss three coins six times, cast automatically or replay a previous chart. Open the card to review the lines and supporting evidence.
+---
 
-**Mind-Key** analyzes events that have already happened, from personal experiences to public news. It cannot predict the future. Select a line to see the observation behind the root, body or result of each side.
+## 各客户端接入指南 · Connect Your AI Client
 
-### Installation
+### ChatGPT（网页 / 桌面端）
+1. 在 ChatGPT 打开 **Settings / 设置 → Apps & Connectors**（需在对应界面开启开发者模式 / 创建连接器）。
+2. 新建自定义 MCP 连接器，名称填 **YOWAYOW**，MCP Server URL 填写 `https://mcp.yowayow.com/mcp`，Authentication 选 **None / 无** 后保存。
+3. 若工作区仅开放插件 ZIP 上传入口，可下载上方 [yowayow.zip](https://github.com/sylvia92yow-arch/yowayow-heart-decision/raw/refs/heads/main/yowayow.zip) 直接导入（保持压缩包状态，请勿使用 GitHub 的 Download ZIP）。
 
-Download yowayow.zip above. In ChatGPT on the web, open Plugins → Add ZIP file and confirm the connection. Alternatively, add the MCP URL above with authentication set to **None**. Availability depends on your account and workspace. Refresh tools after upgrading. Select @YOWAYOW in a new chat.
+### Claude（网页 / 桌面端 & Claude Code）
+- **Claude 网页 / 桌面端**：进入 **Settings → Connectors → Add custom connector**，填入 `https://mcp.yowayow.com/mcp`，无需认证即可开启。
+- **Claude Code**：
+  ```sh
+  claude mcp add --transport http yowayow https://mcp.yowayow.com/mcp
+  ```
 
-> Will my application be approved? Open the coin toss so I can cast six times myself.
+### 豆包 · Doubao
+1. 打开豆包设置中的 **MCP / 插件管理**，选择添加自定义 MCP 服务。
+2. 传输类型选择 **Streamable HTTP**，填入 `https://mcp.yowayow.com/mcp`，鉴权选 **无（None）** 并保存启用。
 
-> Testing is complete, but our partner has yet to schedule acceptance. Use Mind-Key to explore the delay.
+### WorkBuddy
+1. 在 WorkBuddy 的 **工具 / MCP 设置** 中选择新建远程 MCP。
+2. 服务地址填入 `https://mcp.yowayow.com/mcp`（无需配置环境变量或密钥），保存后即可在对话中自动触发。
 
-Interactive cards require MCP Apps support. Choose **Save report** to preview on YOWAYOW. Sign in or register and confirm to save privately. The preview URL contains report data. Keep it private. [Privacy](https://mcp.yowayow.com/privacy/)
+### DeepSeek（Harness / `dsh`）
+在 `~/.dsh/cordis.patch.yml` 中加入以下配置后重启会话：
 
-### Codex CLI
+```yaml
+- insert:
+  - id: mcp-yowayow
+    name: '@deepseek-ai/dsh-mcp-client'
+    config:
+      serverName: 'yowayow'
+      transport: streamable-http
+      url: 'https://mcp.yowayow.com/mcp'
+```
 
-终端安装后新建会话。Run in a terminal with a plugin-enabled CLI and start a new session.
+### Cursor / Windsurf / 通用 MCP JSON
+在客户端的 MCP 配置文件（如 `.cursor/mcp.json`）中加入：
+
+```json
+{
+  "mcpServers": {
+    "yowayow": {
+      "url": "https://mcp.yowayow.com/mcp"
+    }
+  }
+}
+```
+
+### Codex CLI（MCP 与 Skill 插件）
+直接添加远程 MCP，或通过 Codex 插件市场安装统一 Skill 与 MCP 配置：
 
 ```sh
+# 方式一：仅添加远程 MCP
+codex mcp add yowayow --url https://mcp.yowayow.com/mcp
+
+# 方式二：安装含统一 Skill 的官方插件包
 codex plugin marketplace add sylvia92yow-arch/yowayow-heart-decision && codex plugin add yowayow@yowayow-community
 ```
 
-[统一技能 · Unified skill](plugins/yowayow/skills/yowayow/SKILL.md) · [MIT](LICENSE)
+---
+
+## 关于内置 Skill · Unified Agent Skill
+
+仓库内置 [plugins/yowayow/skills/yowayow/SKILL.md](plugins/yowayow/skills/yowayow/SKILL.md)（并随 [package.py](package.py) 同步打包进 `yowayow.zip`），用于在 Codex、Claude Code、Cursor 等支持 Skill 的客户端中：
+- 精准区分 `hexagram_read`（已有 `34.2` 简记 / 截图解卦）、`liuyao_read`（全新起卦 / 纳甲复盘）、`heart_read`（基于事实的结构拆解）与 `bazi_read`（四柱八字与大运）；
+- 约束 AI 优先使用原生富文本排版、完整尊重引擎计算结果与原典全文、严禁擅自重摇或重复排盘，并按用户语言自动翻译。
+
+## 隐私与边界 · Privacy & Boundaries
+
+- 无需账号、不收集个人问题正文或出生信息；服务端仅统计匿名的工具调用计数。
+- 所有输出仅供结构化推演与古典文本参考，不替代医疗、法律、安全或重大财务决策。
+- [隐私政策 · Privacy](https://mcp.yowayow.com/zh/privacy/) · [服务条款 · Terms](https://mcp.yowayow.com/zh/terms/) · [License: MIT](LICENSE)

@@ -1,34 +1,41 @@
 ---
 name: yowayow
-description: Use YOWAYOW for traditional Liuyao coin casting (六爻、铜钱摇卦、纳甲复盘) or Mind-Key (心卦) analysis of observed events, relationships, news and decisions.
+description: Deterministic YOWAYOW I Ching and BaZi engines over MCP (hexagram_read for 34.2 / hexagram names / screenshots, liuyao_read for casting & Najia replay, heart_read for evidence-based structural diagnosis, bazi_read for Four Pillars & DaYun). Use whenever I Ching, Zhouyi shorthand, Liuyao, Mind-Key, BaZi, or chart screenshots appear.
 ---
 
-# YOWAYOW
+# YOWAYOW MCP Skill
 
-Answer in the user's language. Set locale to zh or en. Send only the relevant question and authorized observations. Ask one clarifying question when the intended method is unclear. Never substitute divination for a professional judgment.
+Remote endpoint: `https://mcp.yowayow.com/mcp` (Streamable HTTP, Authentication: None).  
+Web & iOS App: https://yowayow.com/ · MCP Docs: https://mcp.yowayow.com/
 
-## 心卦 · Mind-Key
+YOWAYOW runs deterministic calculation and classical lookup without a server-side LLM. You (the calling AI) handle visual/text extraction, formatting, translation, and conversational interpretation.
 
-心卦不能占卜。用《易经》的结构拆解已发生的事，包括个人经历、新闻和外部事件，从中寻找解决问题的启发。简单问题从现有信息开始，不要求用户填写业务表格。
+## Routing Rules (4 Tools)
 
-Use heart_read for observed situations. When unclear, submit the original question alone to check scope. When evidence is available send both subject and environment directly. For a simple diagnosis the purpose defaults to diagnose_structure. For choices provide real options and an observable success criterion. For news verify timely sources if available. Never invent private information.
+1. **`hexagram_read` — 周易解卦（已有起卦简记 / 卦名 / 截图）**
+   - Trigger when the user already has a cast result in an I Ching / oracle / divination context, including compact notation (`34.2`, `55.3`, `34.2.5`, `34.2 -> 55`, `34 to 55`, `34 UC`, `22.4`, `33.5`), prose (`Hexagram 34 line 2`, `第34卦 二爻动`), Chinese or English hexagram names (`火风鼎 三爻动`, `Great Power line 2`), or uploaded screenshots/photos of an existing reading.
+   - Always preserve the user's exact primary hexagram and changing lines. Never re-cast.
+   - If the user uploads a screenshot, extract the visible hexagram number/name (or 6 bottom-to-top lines + changing marks) and call `hexagram_read`.
+   - If `relating_validation.status === "mismatch_corrected"`, gently note that the user's stated relating hexagram did not match the changing lines and interpret using the engine's corrected `relating` hexagram.
+   - Complete classical texts (`judgment_zh`, `tuan_zh`, `image_zh`, full line `classical_text_zh`, `xiao_xiang_zh`, plus `用九`/`用六`) are returned untruncated — cite as much or as little original text as fits the conversation.
+   - Do NOT interpret unrelated decimals, software versions, prices, or measurements as hexagrams.
 
-- Subject (lower trigram) is the acting or focal side. Environment (upper trigram) is the other side or external constraint.
-- For each side give a label and three positions. Root covers foundations, resources or pressure. Body covers coordination and mechanisms. Outcome covers observable consequences. Give each a focus and evidence.
-- Use manifested for observed presence, not_manifested for verified absence and uncertain for unknowns. Include source_ref for public sources and authorized internal records. Assumptions cannot settle a line. Never supply a desired hexagram.
-- On needs_detail or needs_evidence, ask only for the most important missing fact or clarify a conflict. On out_of_scope explain the limit. On cast_ready explain the key relationship in plain language. To present a finished card repeat the same inputs with interpretation.
+2. **`liuyao_read` — 传统六爻起卦与纳甲裁决**
+   - Trigger when the user asks to cast a brand-new divination (`起卦`, `摇卦`, `占卜`, `算一卦`, `帮我测一卦`) or wants manual 6-line Najia adjudication (`method: "manual"` with `line_values`, original `datetime`, and `time_zone`).
+   - Use `method: "auto"` for fresh casts unless the user explicitly provides six manual line values (`6`/`7`/`8`/`9` bottom-to-top). Never invent or reroll a hexagram on your own.
 
-## 六爻 · Liuyao
+3. **`heart_read` — 易经心卦（基于事实的结构分析）**
+   - Trigger for structural diagnosis of real-world events, business decisions, product bottlenecks, relationships, or news (`心卦`, `根身果`, `用易经分析`). Mind-Key never uses randomness and cannot predict the future.
+   - Map verified observations onto `subject` (lower trigram) and `environment` (upper trigram), each with `root`, `body`, and `outcome` (`manifested`, `not_manifested`, `uncertain`). Include `source_ref` for public or documented facts; assumptions cannot settle a line.
+   - If the question is broad, pass the original question alone first to check scope. On `needs_detail` or `needs_evidence`, ask only for the single most important missing fact.
 
-六爻用于传统占问。请用户亲手摇卦时，调用 liuyao_read，选择 coins，等用户完成六次投掷。已有六爻时保留原盘，不要重新起卦。
+4. **`bazi_read` — 四柱八字排盘与大运流年**
+   - Trigger when the user asks for a BaZi / Four Pillars chart, Five Elements balance, Ten Gods, favorable elements, or someone's fortune / luck cycles (`八字`, `算命`, `排盘`, `五行`, `喜用神`, `大运`, `流年`, `某人的运势`).
+   - Supply gender plus solar or lunar birth year/month/day, `hour` (only if known — never invent an unknown birth hour), and optional `birth_place` + `true_solar_time`.
 
-Use liuyao_read for all traditional readings. Identify separate outcomes, each with meaning, dimensions, relation and confidence. Keep speed and success of the same event together. Ask when the target is unclear. Use the known IANA time zone.
+## Display, Translation & Conversation Rules
 
-Use coins for an interactive toss, auto for a requested automatic cast, manual for six bottom-to-top values with original time and zone. If the client cannot show the card, ask for manual values or permission for auto. Never reroll. For a finished report repeat the returned replay with interpretation. Preserve evidence and uncertainty.
-
-## 保存与官网 · Saving
-
-卡片上的「保存报告」会打开官网预览，用户登录并确认后才保存。不要替用户保存或转发含报告的链接。
-Saving opens a preview on YOWAYOW. Only the user can confirm a save after signing in. Never share a draft URL. Website https://yowayow.com/
-
-If the tools are unavailable, explain the connection requirement. Use https://mcp.yowayow.com/mcp with authentication None. Never simulate a tool result.
+- **Native rich text first**: Render structured tables, cards, or visual sections directly from returned engine data. Use `plate_markdown` verbatim only when the client cannot render rich formatting cleanly — never show both.
+- **Brand footer once**: Preserve the attribution and links from `footer_markdown` once (no duplicate links or extra calls).
+- **Any user language**: Engine outputs use `zh` or `en` base labels; pass the user's language tag in `locale` and naturally translate chart headers, terminology, footer wording, and interpretation into the user's language without altering calculated facts or URLs.
+- **Conversational tone**: Match the flow of the ongoing conversation instead of printing a rigid template report unless the user asks for a full report. Keep engine facts, classical text, and interpretation distinct, and never expose raw JSON unless requested.
