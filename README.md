@@ -1,4 +1,6 @@
 # <img src="docs/icon.png" width="28" height="28" align="absmiddle" alt="YOWAYOW"> YOWAYOW MCP & Skill
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-sylvia92yow-arch-yowayow-heart-decision-4c9ccc4a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-sylvia92yow-arch-yowayow-heart-decision-4c9ccc4a)
+
 
 Deterministic I Ching (`34.2`), Liuyao, Mind-Key, and Four-Pillar BaZi calculation engines over remote MCP — no login, no API key, no server-side LLM.
 
